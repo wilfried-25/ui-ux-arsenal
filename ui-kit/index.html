@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UI Kit — UI/UX Arsenal</title>
+<meta name="description" content="Live component demo: buttons, cards, inputs, badges, nav, modal, toast, table, pricing toggle.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@600;700;800&family=JetBrains+Mono:wght@600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../tokens/tokens.css">
+<link rel="stylesheet" href="ui-kit.css">
+<style>
+  .hero{position:relative;padding:88px 24px 56px;text-align:center;overflow:hidden}
+  .hero::before{content:"";position:absolute;inset:0;background:var(--gradient-aurora);pointer-events:none}
+  .hero>*{position:relative}
+  .hero h1{font-family:var(--font-display);font-size:clamp(36px,6vw,var(--text-6xl));font-weight:800;
+    letter-spacing:var(--tracking-tight);line-height:var(--leading-tight);margin:18px 0 14px}
+  .grad{background:var(--gradient-hero);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .hero p{color:var(--text-muted);max-width:560px;margin:0 auto;font-size:var(--text-lg)}
+  main{max-width:var(--container);margin:0 auto;padding:0 24px 96px}
+  section{margin-top:64px}
+  .sec-head{display:flex;align-items:baseline;gap:14px;margin-bottom:22px;flex-wrap:wrap}
+  .sec-head h2{font-family:var(--font-display);font-size:var(--text-2xl);letter-spacing:var(--tracking-tight)}
+  .sec-head span{color:var(--text-faint);font-size:var(--text-sm);font-family:var(--font-mono)}
+  .row{display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+  .grid{display:grid;gap:18px}
+  .g3{grid-template-columns:repeat(3,1fr)} .g2{grid-template-columns:repeat(2,1fr)}
+  @media(max-width:860px){.g3{grid-template-columns:1fr}.g2{grid-template-columns:1fr}}
+  .demo-box{background:var(--bg-soft);border:1px dashed var(--border-strong);border-radius:var(--radius-xl);padding:26px}
+  footer{border-top:1px solid var(--border);padding:36px 24px;text-align:center;color:var(--text-faint);font-size:var(--text-sm)}
+  footer a{color:var(--accent-300)}
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <a class="logo" href="#"><span class="logo-mark">◆</span> UI/UX Arsenal</a>
+    <div class="nav-links">
+      <a href="#buttons" class="active">Components</a>
+      <a href="#forms">Forms</a>
+      <a href="#pricing">Pricing</a>
+      <a href="../templates/landing-glass.html">Templates</a>
+    </div>
+    <a class="btn btn-primary btn-sm" href="#" style="margin-left:8px">Choose Pro</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <span class="badge badge-accent"><span class="dot"></span> Free tier · MIT license</span>
+  <h1>Components that look<br><span class="grad">already funded.</span></h1>
+  <p>Every component below is live and built only on the design tokens. Copy the CSS, keep the tokens, ship the product.</p>
+</header>
+
+<main>
+  <section id="buttons">
+    <div class="sec-head"><h2>Buttons</h2><span>.btn .btn-primary .btn-ghost .btn-danger</span></div>
+    <div class="demo-box row">
+      <button class="btn btn-primary">Primary action</button>
+      <button class="btn btn-ghost">Secondary</button>
+      <button class="btn btn-danger">Delete</button>
+      <button class="btn btn-primary btn-lg">Large CTA →</button>
+      <button class="btn btn-ghost btn-sm">Small</button>
+      <button class="btn btn-primary" disabled>Disabled</button>
+      <span class="kbd">⌘</span><span class="kbd">K</span>
+    </div>
+    <div class="row" style="margin-top:18px">
+      <span class="badge"><span class="dot"></span>Live</span>
+      <span class="badge badge-accent">New</span>
+      <span class="badge badge-success">Paid</span>
+      <span class="badge badge-warning">Pending</span>
+      <span class="badge badge-danger">Failed</span>
+      <button class="chip active" data-chip>All</button>
+      <button class="chip" data-chip>Design</button>
+      <button class="chip" data-chip>Code</button>
+      <button class="chip" data-chip>Motion</button>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head"><h2>Cards &amp; stats</h2><span>.card .card-hover .stat-num</span></div>
+    <div class="grid g3">
+      <article class="card card-hover">
+        <div class="icon-tile">⚡</div>
+        <h3>Fast by default</h3>
+        <p>Zero dependencies, no build step. Open the file and it runs — on a phone, on a plane, anywhere.</p>
+      </article>
+      <article class="card card-hover">
+        <div class="icon-tile">🎨</div>
+        <h3>Token-driven</h3>
+        <p>Color, spacing, radius, shadow, motion — one source of truth in <code>tokens/</code>.</p>
+      </article>
+      <article class="card">
+        <p style="margin-bottom:6px">Monthly revenue</p>
+        <div class="row" style="gap:12px"><span class="stat-num" data-count="48200" data-prefix="$">$0</span><span class="delta delta-up">▲ 18.2%</span></div>
+        <div class="progress" style="margin-top:16px"><i style="width:72%"></i></div>
+        <p style="margin-top:10px">72% of quarterly goal</p>
+      </article>
+    </div>
+  </section>
+
+  <section id="forms">
+    <div class="sec-head"><h2>Forms</h2><span>.field .input .switch .check</span></div>
+    <div class="grid g2">
+      <form class="card" id="demo-form" novalidate>
+        <div class="field">
+          <label for="name">Full name</label>
+          <input class="input" id="name" placeholder="Ada Lovelace" autocomplete="name">
+        </div>
+        <div class="field">
+          <label for="email">Email</label>
+          <input class="input" id="email" type="email" placeholder="ada@studio.com" autocomplete="email">
+          <p class="error-msg" id="email-error" hidden>Enter a valid email address.</p>
+          <p class="hint">We only email about releases. No spam, ever.</p>
+        </div>
+        <div class="field">
+          <label for="plan">Plan</label>
+          <select class="select" id="plan">
+            <option>Starter — free</option><option>Pro — $12/mo</option><option>Team — $29/mo</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="notes">Notes</label>
+          <textarea class="textarea" id="notes" rows="3" placeholder="Anything we should know?"></textarea>
+        </div>
+        <button class="btn btn-primary" type="submit" style="width:100%;justify-content:center">Create account</button>
+      </form>
+      <div class="card">
+        <h3>Preferences</h3>
+        <p style="margin-bottom:20px">Toggles and checkboxes with spring motion and visible focus.</p>
+        <div class="row" style="justify-content:space-between;margin-bottom:18px">
+          <span>Email notifications</span>
+          <label class="switch"><input type="checkbox" checked data-pref="Email notifications"><span class="track"></span></label>
+        </div>
+        <div class="row" style="justify-content:space-between;margin-bottom:18px">
+          <span>Weekly digest</span>
+          <label class="switch"><input type="checkbox" data-pref="Weekly digest"><span class="track"></span></label>
+        </div>
+        <div class="row" style="justify-content:space-between;margin-bottom:24px">
+          <span>Beta features</span>
+          <label class="switch"><input type="checkbox" data-pref="Beta features"><span class="track"></span></label>
+        </div>
+        <hr class="divider" style="margin:0 0 20px">
+        <label class="check" style="margin-bottom:12px"><input type="checkbox" checked> Product updates</label>
+        <label class="check"><input type="checkbox"> Partner offers</label>
+        <hr class="divider">
+        <div class="row">
+          <button class="btn btn-ghost" id="open-modal">Open modal</button>
+          <button class="btn btn-ghost" id="fire-toast">Fire toast</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head"><h2>Table</h2><span>.table-wrap table .badge</span></div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Customer</th><th>Plan</th><th>Status</th><th>MRR</th><th>Joined</th></tr></thead>
+        <tbody>
+          <tr><td><span class="avatar">AR</span>Aria Rahman</td><td>Pro</td><td><span class="badge badge-success">Active</span></td><td>$12</td><td>Mar 2026</td></tr>
+          <tr><td><span class="avatar">JK</span>Jonas Keller</td><td>Team</td><td><span class="badge badge-success">Active</span></td><td>$87</td><td>Jan 2026</td></tr>
+          <tr><td><span class="avatar">MS</span>Maya Santos</td><td>Starter</td><td><span class="badge badge-warning">Trial</span></td><td>$0</td><td>Dec 2026</td></tr>
+          <tr><td><span class="avatar">TP</span>Tomasz Piotr</td><td>Pro</td><td><span class="badge badge-danger">Past due</span></td><td>$12</td><td>Nov 2026</td></tr>
+          <tr><td><span class="avatar">LN</span>Lena Novak</td><td>Team</td><td><span class="badge badge-success">Active</span></td><td>$145</td><td>Oct 2026</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="pricing">
+    <div class="sec-head"><h2>Pricing toggle</h2><span>.toggle-wrap .plan-popular</span></div>
+    <div style="text-align:center;margin-bottom:36px">
+      <div class="toggle-wrap">
+        <span>Monthly</span>
+        <label class="switch"><input type="checkbox" id="billing-toggle"><span class="track"></span></label>
+        <span>Yearly</span><span class="badge badge-success">Save 20%</span>
+      </div>
+    </div>
+    <div class="grid g3" style="align-items:start">
+      <article class="card plan">
+        <h3>Starter</h3><p>For trying things out.</p>
+        <p class="price" style="margin-top:14px">$<span data-monthly="0" data-yearly="0">0</span><small>/mo</small></p>
+        <ul><li>Design tokens</li><li>Core UI kit</li><li>4 templates</li><li class="off">Premium templates</li><li class="off">Priority support</li></ul>
+        <button class="btn btn-ghost" style="width:100%;justify-content:center">Start free</button>
+      </article>
+      <article class="card plan plan-popular">
+        <h3>Pro</h3><p>For shipping real products.</p>
+        <p class="price" style="margin-top:14px">$<span data-monthly="12" data-yearly="9">12</span><small>/mo</small></p>
+        <ul><li>Everything in Starter</li><li>60+ components</li><li>25+ templates</li><li>Priority support</li><li class="off">Team seats</li></ul>
+        <a class="btn btn-primary" href="#" style="width:100%;justify-content:center">Choose Pro</a>
+      </article>
+      <article class="card plan">
+        <h3>Team</h3><p>For studios and agencies.</p>
+        <p class="price" style="margin-top:14px">$<span data-monthly="29" data-yearly="23">29</span><small>/mo</small></p>
+        <ul><li>Everything in Pro</li><li>5 seats included</li><li>Figma variables export</li><li>Priority support</li><li>Lifetime updates</li></ul>
+        <a class="btn btn-ghost" href="#" style="width:100%;justify-content:center">Choose Team</a>
+      </article>
+    </div>
+  </section>
+</main>
+
+<footer>
+  UI/UX Arsenal — free tier MIT · <a href="https://github.com/wilfried-25/ui-ux-arsenal">GitHub</a> ·
+  <a href="#">Collections</a>
+</footer>
+
+<div class="modal-backdrop" id="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+  <div class="modal">
+    <h3 id="modal-title">Delete this project?</h3>
+    <p>This removes the project and all its files permanently. This action cannot be undone.</p>
+    <div class="modal-actions">
+      <button class="btn btn-ghost" id="modal-cancel">Cancel</button>
+      <button class="btn btn-danger" id="modal-confirm">Delete project</button>
+    </div>
+  </div>
+</div>
+<div class="toast-stack" id="toasts" aria-live="polite"></div>
+
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+function toast(title,msg){
+  const t=document.createElement('div');t.className='toast';
+  t.innerHTML='<span style="font-size:18px">✓</span><div><b>'+title+'</b><span>'+msg+'</span></div>';
+  $('#toasts').appendChild(t);
+  setTimeout(()=>{t.classList.add('leaving');setTimeout(()=>t.remove(),260)},3600);
+}
+$$('[data-chip]').forEach(c=>c.addEventListener('click',()=>{
+  $$('[data-chip]').forEach(x=>x.classList.remove('active'));c.classList.add('active');
+}));
+$$('[data-pref]').forEach(s=>s.addEventListener('change',e=>
+  toast(e.target.dataset.pref,e.target.checked?'Turned on.':'Turned off.')));
+$('#fire-toast').addEventListener('click',()=>toast('Saved','Your changes are live.'));
+const modal=$('#modal');
+$('#open-modal').addEventListener('click',()=>{modal.classList.add('open');$('#modal-cancel').focus();});
+const closeModal=()=>modal.classList.remove('open');
+$('#modal-cancel').addEventListener('click',closeModal);
+modal.addEventListener('click',e=>{if(e.target===modal)closeModal();});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal();});
+$('#modal-confirm').addEventListener('click',()=>{closeModal();toast('Project deleted','It has been removed permanently.');});
+$('#demo-form').addEventListener('submit',e=>{
+  e.preventDefault();
+  const email=$('#email'),ok=/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value);
+  email.classList.toggle('error',!ok);$('#email-error').hidden=ok;
+  if(ok)toast('Account created','Welcome aboard — check your inbox.');
+});
+$('#billing-toggle').addEventListener('change',e=>{
+  $$('[data-monthly]').forEach(el=>el.textContent=e.target.checked?el.dataset.yearly:el.dataset.monthly);
+});
+const counter=$('[data-count]');
+new IntersectionObserver((en,obs)=>{
+  if(!en[0].isIntersecting)return;obs.disconnect();
+  const target=+counter.dataset.count,t0=performance.now();
+  (function tick(t){const p=Math.min((t-t0)/1200,1),ease=1-Math.pow(1-p,3);
+    counter.textContent=counter.dataset.prefix+Math.round(target*ease).toLocaleString();
+    if(p<1)requestAnimationFrame(tick);})(t0);
+}).observe(counter);
+</script>
+</body>
+</html>
