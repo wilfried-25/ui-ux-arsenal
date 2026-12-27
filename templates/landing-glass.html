@@ -277,7 +277,7 @@ const cio=new IntersectionObserver(es=>es.forEach(e=>{
 }),{threshold:.4});
 document.querySelectorAll('[data-count]').forEach(el=>cio.observe(el));
 </script>
-<div id="authModal" hidden style="position:fixed;inset:0;z-index:99;display:grid;place-items:center;background:rgba(4,6,12,.72);backdrop-filter:blur(8px)">
+<style>#authModal[hidden]{display:none!important}</style><div id="authModal" hidden style="position:fixed;inset:0;z-index:99;display:grid;place-items:center;background:rgba(4,6,12,.72);backdrop-filter:blur(8px)">
  <form id="authForm" style="width:min(92vw,380px);background:#10131d;border:1px solid rgba(255,255,255,.12);border-radius:20px;padding:28px;color:#eef1f8;font-family:inherit;box-shadow:0 30px 80px rgba(0,0,0,.5)">
   <div style="display:flex;justify-content:space-between;align-items:center"><h3 id="authTitle" style="margin:0;font-size:22px">Welcome back</h3><button type="button" id="authClose" aria-label="Close" style="background:none;border:0;color:#9aa3b8;font-size:22px;cursor:pointer">×</button></div>
   <p style="color:#9aa3b8;font-size:14px;margin:8px 0 20px">Demo auth — no real account, nothing leaves your browser.</p>
