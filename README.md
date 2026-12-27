@@ -1,24 +1,33 @@
-# UI/UX Arsenal 🎨
+<div align="center">
 
-A UI/UX collection by [wilfried-25](https://github.com/wilfried-25) — design tokens, a component kit, and polished single-file templates in a dark-glass aesthetic.
+# 🎨 UI/UX Arsenal
 
-No framework lock-in. No build step. Every template is one self-contained HTML file: open it, study it, copy what you like, ship your own version.
+**Design tokens · UI kit · single-file templates — dark-glass aesthetic, zero build step.**
 
-## Previews
+[![License: MIT](https://img.shields.io/badge/License-MIT-8b5cf6?style=flat-square)](LICENSE)
+[![Templates](https://img.shields.io/badge/templates-4-06b6d4?style=flat-square)](templates/)
+[![Zero dependencies](https://img.shields.io/badge/dependencies-0-22c55e?style=flat-square)](#quick-start)
+[![Live previews](https://img.shields.io/badge/live-previews-f59e0b?style=flat-square)](https://wilfried-25.github.io/ui-ux-arsenal/templates/landing-glass.html)
 
-[![Landing glass](previews/landing-glass.jpg)](https://wilfried-25.github.io/ui-ux-arsenal/templates/landing-glass.html)
+A UI/UX collection by [wilfried-25](https://github.com/wilfried-25).
+No framework lock-in. Every template is one self-contained HTML file:
+open it, study it, copy what you like, ship your own version.
 
-**Landing glass** — [live preview](https://wilfried-25.github.io/ui-ux-arsenal/templates/landing-glass.html)
+</div>
 
-[![Dashboard dark](previews/dashboard-dark.jpg)](https://wilfried-25.github.io/ui-ux-arsenal/templates/dashboard-dark.html)
+## ✨ Previews
 
-**Dashboard dark** — [live preview](https://wilfried-25.github.io/ui-ux-arsenal/templates/dashboard-dark.html)
+| Landing glass | Dashboard dark |
+|---|---|
+| [![Landing glass](previews/landing-glass.jpg)](https://wilfried-25.github.io/ui-ux-arsenal/templates/landing-glass.html) | [![Dashboard dark](previews/dashboard-dark.jpg)](https://wilfried-25.github.io/ui-ux-arsenal/templates/dashboard-dark.html) |
+| SaaS landing · hero, features, pricing, FAQ · [live ↗](https://wilfried-25.github.io/ui-ux-arsenal/templates/landing-glass.html) | Admin dashboard · charts, stat cards, table · [live ↗](https://wilfried-25.github.io/ui-ux-arsenal/templates/dashboard-dark.html) |
 
-[![Portfolio](previews/portfolio.jpg)](https://wilfried-25.github.io/ui-ux-arsenal/templates/portfolio.html)
+| Portfolio | Pricing |
+|---|---|
+| [![Portfolio](previews/portfolio.jpg)](https://wilfried-25.github.io/ui-ux-arsenal/templates/portfolio.html) | 3-tier pricing with monthly/yearly toggle, comparison table and FAQ. |
+| Creator portfolio · project grid, services, contact · [live ↗](https://wilfried-25.github.io/ui-ux-arsenal/templates/portfolio.html) | [live ↗](https://wilfried-25.github.io/ui-ux-arsenal/templates/pricing.html) · [`templates/pricing.html`](templates/pricing.html) |
 
-**Portfolio** — [live preview](https://wilfried-25.github.io/ui-ux-arsenal/templates/portfolio.html)
-
-## What's inside
+## 📦 What's inside
 
 | Piece | Path | What it is |
 |---|---|---|
@@ -31,7 +40,7 @@ No framework lock-in. No build step. Every template is one self-contained HTML f
 | UI prompts | [`prompts/ui-prompts.md`](prompts/ui-prompts.md) | 20 copy-ready prompts for generating UI with AI, constraints baked in |
 | UX audit checklist | [`checklists/ux-audit-checklist.md`](checklists/ux-audit-checklist.md) | The practical checklist run before anything ships |
 
-## Quick start
+## 🚀 Quick start
 
 ```bash
 git clone https://github.com/wilfried-25/ui-ux-arsenal.git
@@ -55,7 +64,7 @@ Use the tokens in your own project:
 </style>
 ```
 
-## Design principles
+## 🧭 Design principles
 
 1. **Dark-first, glass, restrained.** One accent gradient, neutral surfaces, glow used sparingly.
 2. **Tokens before components.** Every value traces back to `tokens/` — change the token, change the product.
@@ -63,12 +72,12 @@ Use the tokens in your own project:
 4. **Mobile is not an afterthought.** Every template is responsive down to 360px.
 5. **Zero dependencies.** Vanilla HTML/CSS/JS. Google Fonts is the only external call, and it's optional.
 
-## More collections
+## 🧰 More collections
 
 - 🧰 [free-tools-arsenal](https://github.com/wilfried-25/free-tools-arsenal) — curated free AI, video, design and coding tools
 - 🤖 [agent-skills](https://github.com/wilfried-25/agent-skills) — battle-tested AI agent skills
 
-## License
+## 📄 License
 
 **MIT** — use it in personal and commercial projects, attribution appreciated.
 
