@@ -1,0 +1,61 @@
+/* UI/UX Arsenal — design tokens (dark-first)
+   Drop this file in first, then build components on the variables. */
+:root{
+  /* color */
+  --bg:#07080d; --bg-soft:#0b0d14;
+  --surface:rgba(255,255,255,.04); --surface-2:rgba(255,255,255,.07);
+  --border:rgba(255,255,255,.09); --border-strong:rgba(255,255,255,.16);
+  --text:#f2f4f8; --text-muted:#a7adbb; --text-faint:#6b7280;
+  --accent-50:#eef2ff; --accent-100:#e0e7ff; --accent-200:#c7d2fe;
+  --accent-300:#a5b4fc; --accent-400:#818cf8; --accent-500:#6366f1;
+  --accent-600:#4f46e5; --accent-700:#4338ca; --accent-800:#3730a3; --accent-900:#312e81;
+  --cyan-300:#67e8f9; --cyan-400:#22d3ee; --cyan-500:#06b6d4;
+  --success:#34d399; --warning:#fbbf24; --danger:#f87171; --info:#60a5fa;
+  --gradient-hero:linear-gradient(135deg,#6366f1 0%,#8b5cf6 45%,#22d3ee 100%);
+  --gradient-aurora:
+    radial-gradient(60% 50% at 20% 0%,rgba(99,102,241,.35),transparent 60%),
+    radial-gradient(50% 40% at 85% 10%,rgba(34,211,238,.25),transparent 60%),
+    radial-gradient(40% 40% at 50% 100%,rgba(139,92,246,.22),transparent 60%);
+  /* spacing (4px grid) */
+  --space-1:4px; --space-2:8px; --space-3:12px; --space-4:16px; --space-5:20px;
+  --space-6:24px; --space-8:32px; --space-10:40px; --space-12:48px;
+  --space-16:64px; --space-20:80px; --space-24:96px;
+  /* radius */
+  --radius-sm:8px; --radius-md:12px; --radius-lg:16px; --radius-xl:20px;
+  --radius-2xl:28px; --radius-full:999px;
+  /* shadow */
+  --shadow-sm:0 1px 2px rgba(0,0,0,.35);
+  --shadow-md:0 8px 24px rgba(0,0,0,.35);
+  --shadow-lg:0 20px 50px rgba(0,0,0,.45);
+  --shadow-glow:0 0 0 1px rgba(99,102,241,.35),0 12px 40px rgba(99,102,241,.35);
+  --shadow-inner:inset 0 1px 0 rgba(255,255,255,.08);
+  /* typography */
+  --font-sans:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+  --font-display:'Sora','Inter',system-ui,sans-serif;
+  --font-mono:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,monospace;
+  --text-xs:12px; --text-sm:14px; --text-base:16px; --text-lg:18px; --text-xl:20px;
+  --text-2xl:24px; --text-3xl:32px; --text-4xl:42px; --text-5xl:56px; --text-6xl:72px;
+  --leading-tight:1.08; --leading-snug:1.3; --leading-normal:1.6;
+  --tracking-tight:-.02em; --tracking-wide:.08em;
+  /* motion */
+  --dur-instant:80ms; --dur-fast:160ms; --dur-base:240ms; --dur-slow:420ms; --dur-slower:700ms;
+  --ease-standard:cubic-bezier(.2,.8,.2,1);
+  --ease-emphasized:cubic-bezier(.16,1,.3,1);
+  --ease-spring:cubic-bezier(.34,1.56,.64,1);
+  --ease-exit:cubic-bezier(.4,0,1,1);
+  /* layering */
+  --z-nav:50; --z-dropdown:60; --z-modal:80; --z-toast:90;
+  --container:1140px;
+}
+/* Light theme override — flip the neutrals, keep the accent. */
+[data-theme="light"]{
+  --bg:#f7f8fc; --bg-soft:#eef0f7;
+  --surface:rgba(10,12,24,.04); --surface-2:rgba(10,12,24,.07);
+  --border:rgba(10,12,24,.1); --border-strong:rgba(10,12,24,.18);
+  --text:#0d1020; --text-muted:#4b5265; --text-faint:#8a90a3;
+  --shadow-md:0 8px 24px rgba(13,16,32,.1);
+  --shadow-lg:0 20px 50px rgba(13,16,32,.14);
+}
+@media (prefers-reduced-motion:reduce){
+  :root{ --dur-instant:0ms; --dur-fast:0ms; --dur-base:0ms; --dur-slow:0ms; --dur-slower:0ms; }
+}
