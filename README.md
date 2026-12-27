@@ -4,6 +4,20 @@ A UI/UX collection by [wilfried-25](https://github.com/wilfried-25) — design t
 
 No framework lock-in. No build step. Every template is one self-contained HTML file: open it, study it, copy what you like, ship your own version.
 
+## Previews
+
+[![Landing glass](previews/landing-glass.jpg)](https://wilfried-25.github.io/ui-ux-arsenal/templates/landing-glass.html)
+
+**Landing glass** — [live preview](https://wilfried-25.github.io/ui-ux-arsenal/templates/landing-glass.html)
+
+[![Dashboard dark](previews/dashboard-dark.jpg)](https://wilfried-25.github.io/ui-ux-arsenal/templates/dashboard-dark.html)
+
+**Dashboard dark** — [live preview](https://wilfried-25.github.io/ui-ux-arsenal/templates/dashboard-dark.html)
+
+[![Portfolio](previews/portfolio.jpg)](https://wilfried-25.github.io/ui-ux-arsenal/templates/portfolio.html)
+
+**Portfolio** — [live preview](https://wilfried-25.github.io/ui-ux-arsenal/templates/portfolio.html)
+
 ## What's inside
 
 | Piece | Path | What it is |
