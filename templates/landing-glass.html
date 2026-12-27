@@ -133,8 +133,8 @@ footer{border-top:1px solid var(--border);padding:44px 0;color:var(--faint);font
   <div class="nav-links" id="navLinks">
     <a href="#features">Features</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a><a href="#cta">Get started</a>
   </div>
-  <a class="btn btn-ghost btn-sm nav-cta" href="#pricing" style="margin-left:8px">Sign in</a>
-  <a class="btn btn-primary btn-sm nav-cta" href="#cta">Start free</a>
+  <a class="btn btn-ghost btn-sm nav-cta" href="#" data-auth="signin" style="margin-left:8px">Sign in</a>
+  <a class="btn btn-primary btn-sm nav-cta" href="#" data-auth="signup">Start free</a>
   <button class="burger" id="burger" aria-label="Menu">☰</button>
 </div></nav>
 
@@ -143,7 +143,7 @@ footer{border-top:1px solid var(--border);padding:44px 0;color:var(--faint);font
   <h1>Product analytics that <span class="grad-text">answers back</span></h1>
   <p>Stop digging through dashboards. Nimbus watches your events, spots what changed, and tells you why — in plain language, before your standup.</p>
   <div class="hero-cta">
-    <a class="btn btn-primary" href="#cta">Start free →</a>
+    <a class="btn btn-primary" href="#" data-auth="signup">Start free →</a>
     <a class="btn btn-ghost" href="#features">▶ Watch 2-min demo</a>
   </div>
   <p class="hero-note">Free for up to 10k events/mo · No credit card · 5-minute setup</p>
@@ -276,6 +276,30 @@ const cio=new IntersectionObserver(es=>es.forEach(e=>{
     if(p<1)requestAnimationFrame(tick)})(t0);
 }),{threshold:.4});
 document.querySelectorAll('[data-count]').forEach(el=>cio.observe(el));
+</script>
+<div id="authModal" hidden style="position:fixed;inset:0;z-index:99;display:grid;place-items:center;background:rgba(4,6,12,.72);backdrop-filter:blur(8px)">
+ <form id="authForm" style="width:min(92vw,380px);background:#10131d;border:1px solid rgba(255,255,255,.12);border-radius:20px;padding:28px;color:#eef1f8;font-family:inherit;box-shadow:0 30px 80px rgba(0,0,0,.5)">
+  <div style="display:flex;justify-content:space-between;align-items:center"><h3 id="authTitle" style="margin:0;font-size:22px">Welcome back</h3><button type="button" id="authClose" aria-label="Close" style="background:none;border:0;color:#9aa3b8;font-size:22px;cursor:pointer">×</button></div>
+  <p style="color:#9aa3b8;font-size:14px;margin:8px 0 20px">Demo auth — no real account, nothing leaves your browser.</p>
+  <label style="display:block;font-size:13px;margin-bottom:6px">Email</label>
+  <input id="authEmail" type="email" required placeholder="you@company.com" style="width:100%;box-sizing:border-box;padding:12px 14px;border-radius:12px;border:1px solid rgba(255,255,255,.14);background:#0a0d16;color:#fff;margin-bottom:14px">
+  <label style="display:block;font-size:13px;margin-bottom:6px">Password</label>
+  <input id="authPass" type="password" required minlength="6" placeholder="••••••••" style="width:100%;box-sizing:border-box;padding:12px 14px;border-radius:12px;border:1px solid rgba(255,255,255,.14);background:#0a0d16;color:#fff;margin-bottom:18px">
+  <button class="btn btn-primary" style="width:100%;justify-content:center" id="authSubmit">Sign in</button>
+  <p id="authMsg" style="font-size:13px;color:#7ee2a8;min-height:18px;margin:14px 0 0;text-align:center"></p>
+ </form>
+</div>
+<script>
+(function(){var m=document.getElementById('authModal'),title=document.getElementById('authTitle'),submit=document.getElementById('authSubmit'),msg=document.getElementById('authMsg'),mode='signin';
+function open(md){mode=md;m.hidden=false;title.textContent=md==='signup'?'Create your account':'Welcome back';submit.textContent=md==='signup'?'Start free':'Sign in';msg.textContent='';setTimeout(function(){document.getElementById('authEmail').focus()},50)}
+function close(){m.hidden=true}
+document.querySelectorAll('[data-auth]').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();open(a.dataset.auth)})});
+document.getElementById('authClose').onclick=close;
+m.addEventListener('click',function(e){if(e.target===m)close()});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')close()});
+document.getElementById('authForm').addEventListener('submit',function(e){e.preventDefault();var em=document.getElementById('authEmail').value.trim();localStorage.setItem('nimbus-demo-user',em);msg.textContent=(mode==='signup'?'Account created — welcome, ':'Signed in — welcome back, ')+em.split('@')[0]+' ✓';setTimeout(close,1400)});
+var saved=localStorage.getItem('nimbus-demo-user');if(saved){document.querySelectorAll('[data-auth="signin"]').forEach(function(a){a.textContent='Hi, '+saved.split('@')[0]})}
+})();
 </script>
 </body>
 </html>
