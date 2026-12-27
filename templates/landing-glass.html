@@ -297,7 +297,7 @@ document.querySelectorAll('[data-auth]').forEach(function(a){a.addEventListener(
 document.getElementById('authClose').onclick=close;
 m.addEventListener('click',function(e){if(e.target===m)close()});
 document.addEventListener('keydown',function(e){if(e.key==='Escape')close()});
-document.getElementById('authForm').addEventListener('submit',function(e){e.preventDefault();var em=document.getElementById('authEmail').value.trim();localStorage.setItem('nimbus-demo-user',em);msg.textContent=(mode==='signup'?'Account created — welcome, ':'Signed in — welcome back, ')+em.split('@')[0]+' ✓';setTimeout(close,1400)});
+document.getElementById('authForm').addEventListener('submit',function(e){e.preventDefault();var em=document.getElementById('authEmail').value.trim();localStorage.setItem('nimbus-demo-user',em);msg.textContent=(mode==='signup'?'Account created — opening your dashboard…':'Signed in — opening your dashboard…');setTimeout(function(){window.location.href='dashboard-dark.html'},900)});
 var saved=localStorage.getItem('nimbus-demo-user');if(saved){document.querySelectorAll('[data-auth="signin"]').forEach(function(a){a.textContent='Hi, '+saved.split('@')[0]})}
 })();
 </script>
